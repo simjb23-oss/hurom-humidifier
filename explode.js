@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // 휴롬 린넨 가습기 · 구조 3D — 타워형 Ø25×60cm · 세 층(머리 / 가운데 심 / 아래 받침) + 자석 겉판 2장
 // 단위 1 = 10cm. 얕은 물그릇 2L(Ø23 · 깊이 6cm) → 주름 린넨 18cm(물그릇 위로 12cm). 아랫단이 그릇 바닥 홈까지 닿아 모세관으로 빨아올림
-// 뒤쪽 고정 기둥(받침과 한 몸)에 위쪽 물통 2L(뒤쪽 반달) · 뜨개 밸브 · 잠금 핀 · 전선 · 접점. 물그릇 2L + 물통 2L = 약 4L(8시간+). 젖는 부품에는 접점 없음
+// 뒤쪽 고정 기둥(받침과 한 몸) 속에 막힌 물 관 · 전선 · 접점. 젖는 부품에는 접점 없음
 // 바람: 옆면 작은 구멍 → 린넨을 뚫고 안으로 → 팬 → PTC 히터 고리 80W(+3~4°C) → 윗면 날개 고리. 움직이는 부품은 팬 하나 · 물은 데우지 않음
 const canvas = document.getElementById('xv-canvas');
 const labelLayer = document.getElementById('xv-labels');
@@ -39,7 +39,6 @@ const M = {
   dark: new THREE.MeshStandardMaterial({ color: 0x2e3034, roughness: 0.6, transparent: true }),
   ptc: new THREE.MeshStandardMaterial({ color: 0xd9822b, emissive: 0xff8a2a, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.4, transparent: true }),
   led: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0d8, emissiveIntensity: 1.2, transparent: true }),
-  tank: new THREE.MeshPhysicalMaterial({ color: 0xf2f7fb, roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }),
   flow: new THREE.MeshBasicMaterial({ color: 0x2f86ea, transparent: true, opacity: 0 }),
   air: new THREE.MeshBasicMaterial({ color: 0x9fd3f7, transparent: true, opacity: 0 }),
 };
@@ -65,13 +64,6 @@ M.mag = new THREE.MeshStandardMaterial({ color: 0x8c9096, metalness: 0.8, roughn
 
 const parts = [];   // { g, y0, dy, dx, dz, ly, name, wash }
 const MAG_Y = [1.8, 3.1, 4.4];   // 자석 높이(좌우 3개씩) — 받침 홀 센서 10cm 안에는 자석 없음, 아래는 받침 홈에 걸침
-// 반달(부채꼴 고리) 기둥 — 뒤쪽(-z) 가운데로 200°
-function crescent(r1, r2, h, mat) {
-  const sh = new THREE.Shape(), a0 = Math.PI / 2 - 1.745, a1 = Math.PI / 2 + 1.745;
-  sh.absarc(0, 0, r2, a0, a1, false); sh.absarc(0, 0, r1, a1, a0, true);
-  const geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 48 }); geo.rotateX(-Math.PI / 2);
-  return new THREE.Mesh(geo, mat);
-}
 function part(name, wash, y0, dy, dx, ly, build) {
   const g = new THREE.Group(); build(g); g.position.y = y0; scene.add(g);
   const p = { name, wash, g, y0, dy, dx, dz: 0, ly }; parts.push(p); return p;
@@ -94,22 +86,13 @@ function pleated(r, h, depth, n, mat) {
 // 씻는 순서: 겉판 떼기 → 머리 들기 → 가운데 심 빼기 → 물그릇 빼기
 const FILL = [0, -1.1];   // 뒤쪽 고정 기둥 · 물 관 자리 x, z
 
-// ③ 아래 받침: 바닥 고리 · 겉판 거는 홈 · 기둥 3개 + 뒤쪽 고정 기둥(위쪽 물통 2L · 뜨개 밸브 · 전선 · 위 끝 접점) · 습도 센서 · 뜨개 홀 센서
+// ③ 아래 받침: 바닥 고리 · 겉판 거는 홈 · 기둥 3개 + 뒤쪽 고정 기둥(속에 막힌 물 관 · 전선 · 위 끝 접점) · 습도 센서 · 뜨개 홀 센서
 part('③ 아래 받침 · 기둥 · 센서', '행주로 닦기', 0, 0, 0, -0.2, g => {
   const foot = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.25, 96), M.tw); foot.rotation.x = -Math.PI / 2; foot.position.y = 0.01; g.add(foot);
   const footW = cyl(1.25, 1.25, 0.12, M.tw, 96, true); footW.position.y = 0.06; g.add(footW);
   const lip = new THREE.Mesh(new THREE.TorusGeometry(1.23, 0.03, 8, 96), M.tw); lip.rotation.x = Math.PI / 2; lip.position.y = 0.14; g.add(lip);   // 겉판 아랫단을 거는 홈
   const col = new THREE.Mesh(new THREE.BoxGeometry(0.26, 4.8, 0.2), M.tw); col.position.set(FILL[0], 2.4, FILL[1]); g.add(col);   // 뒤쪽 고정 기둥
-  const tube = cyl(0.07, 0.07, 4.6, M.water, 20); tube.position.set(FILL[0], 2.5, FILL[1]); g.add(tube);                         // 넘친 물 관(받침으로 빠짐)
-  // 위쪽 물통 2L: 굴뚝 바깥 · 린넨 안쪽 뒤쪽 반달(r 0.55~0.88 · 200°) · 덮개 판 위 25cm. 뒤쪽 뚜껑 바로 아래
-  const TK = [0.55, 0.88, 2.12, 2.5];
-  const tank = crescent(TK[0], TK[1], TK[3], M.tank); tank.position.y = TK[2]; g.add(tank);
-  const tw = crescent(TK[0] + 0.03, TK[1] - 0.03, 2.1, M.water); tw.position.y = TK[2] + 0.04; g.add(tw);
-  const br = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.15, 0.3), M.tw); br.position.set(FILL[0], 4.5, -0.98); g.add(br);   // 물통을 기둥에 잇는 다리(린넨 위)
-  const out = cyl(0.035, 0.035, 1.3, M.water, 12); out.position.set(0, 1.47, -0.72); g.add(out);                                // 물통 → 밸브 관
-  const valve = cyl(0.07, 0.07, 0.1, M.dark, 20); valve.position.set(0, 0.82, -0.72); g.add(valve);                              // 뜨개 밸브(전기 없음) · 잠금 핀
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.22), M.dark); arm.position.set(0, 0.74, -0.62); arm.rotation.x = -0.5; g.add(arm);
-  const vf = cyl(0.08, 0.08, 0.07, M.tw, 20); vf.position.set(0, 0.66, -0.52); g.add(vf);                                       // 밸브 뜨개
+  const tube = cyl(0.07, 0.07, 4.6, M.water, 20); tube.position.set(FILL[0], 2.5, FILL[1]); g.add(tube);                         // 속의 막힌 물 관
   const wire = new THREE.Mesh(new THREE.BoxGeometry(0.03, 4.7, 0.03), M.ptc); wire.position.set(FILL[0] + 0.1, 2.4, FILL[1]); g.add(wire);   // 전선
   [-0.08, 0.08].forEach(dx => { const pin = cyl(0.03, 0.03, 0.03, M.mag, 12); pin.position.set(FILL[0] + dx, 4.81, FILL[1] + 0.06); g.add(pin); });   // 머리와 잇는 접점(물 닿지 않음)
   for (let i = 0; i < 4; i++) {
@@ -136,8 +119,7 @@ part('④ 얕은 물그릇 2L · 자석 뜨개', '식기세척기', 0.15, 0, 3.0
 part('② 가운데 심 · 주름 린넨 · 굴뚝', '식기세척기 · 린넨은 세탁기', 0.2, 1.0, -3.0, 2.6, g => {
   for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const r = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1.85, 0.035), M.pp); r.position.set(Math.sin(a) * 1.0, 0.925, Math.cos(a) * 1.0); g.add(r); }
   const t0 = new THREE.Mesh(new THREE.TorusGeometry(1.04, 0.028, 8, 96), M.pp); t0.rotation.x = Math.PI / 2; t0.position.y = 0.02; g.add(t0);
-  const seal = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.9, 96, 1, Math.PI / 2 + 1.745, 2 * Math.PI - 3.49), M.pp); seal.rotation.x = -Math.PI / 2; seal.position.y = 1.87; g.add(seal);   // 덮개 판 — 뒤쪽은 물통 자리만큼 트임(끼우면 물통 바닥이 막음)
-  const sealO = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.1, 96), M.pp); sealO.rotation.x = -Math.PI / 2; sealO.position.y = 1.87; g.add(sealO);   // 바깥 고무 테
+  const seal = new THREE.Mesh(new THREE.RingGeometry(0.5, 1.1, 96), M.pp); seal.rotation.x = -Math.PI / 2; seal.position.y = 1.87; g.add(seal);   // 덮개 판 + 고무 테
   const dry = pleated(1.02, 1.3, 0.12, 56, M.linen); dry.position.y = 1.2; g.add(dry);   // 주름을 깊게 · 촘촘히(넓이 늘림)
   const wet = pleated(1.02, 0.55, 0.12, 56, M.wet); wet.position.y = 0.275; g.add(wet);
   const chim = cyl(0.5, 0.5, 2.73, M.pp, 64, true); chim.position.y = 3.235; g.add(chim);
@@ -149,7 +131,7 @@ part('① 머리 · 팬 · PTC 히터 · 버튼', '행주로 닦기', 4.8, 2.2, 
   const floor = new THREE.Mesh(new THREE.RingGeometry(0.5, 1.25, 96), M.tw); floor.rotation.x = Math.PI / 2; floor.position.y = 0.01; g.add(floor);
   for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.015, 0.16), M.dark); b.rotation.y = i * Math.PI * 2 / 9; b.position.y = 0.45; b.translateX(0.5); g.add(b); }
   const motor = cyl(0.22, 0.22, 0.2, M.dark, 32); motor.position.y = 0.55; g.add(motor);
-  const wallW = cyl(0.16, 0.16, 1.2, M.pp, 24, true); wallW.position.set(0, 0.6, -0.72); g.add(wallW);   // 붓는 길을 머리 전기부와 막는 벽
+  const wallW = cyl(0.16, 0.16, 1.2, M.pp, 24, true); wallW.position.set(FILL[0], 0.6, FILL[1] + 0.1); g.add(wallW);   // 물 관을 머리 전기부와 막는 벽
   const ptc = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.07, 10, 96), M.ptc); ptc.rotation.x = Math.PI / 2; ptc.position.y = 0.82; g.add(ptc);   // PTC 히터 고리 — 나가는 공기만 데움
   for (let i = 0; i < 24; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.3), M.ptc); const a = i / 24 * Math.PI * 2; f.position.set(Math.sin(a) * 0.78, 0.82, Math.cos(a) * 0.78); f.rotation.y = a; g.add(f); }
   const uv = cyl(0.06, 0.06, 0.03, M.uv, 24); uv.position.set(0.3, 0.0, 0.0); g.add(uv);
@@ -161,7 +143,7 @@ part('① 머리 · 팬 · PTC 히터 · 버튼', '행주로 닦기', 4.8, 2.2, 
     s.position.set(Math.cos(a) * 0.78, 1.2, -Math.sin(a) * 0.78); s.rotation.y = a; s.rotateX(0.5); g.add(s);
   }
   const cap = cyl(0.42, 0.42, 0.05, M.tw, 64); cap.position.y = 1.22; g.add(cap);
-  const lid = cyl(0.17, 0.17, 0.05, M.tw, 32); lid.position.set(0, 1.23, -0.72); g.add(lid);   // 뒤쪽 물 붓는 뚜껑(아래가 바로 물통 · 솔 입구)
+  const lid = cyl(0.17, 0.17, 0.05, M.tw, 32); lid.position.set(FILL[0], 1.23, FILL[1] + 0.1); g.add(lid);   // 뒤쪽 물 붓는 뚜껑
   const btn = cyl(0.06, 0.06, 0.02, M.tw, 32); btn.position.set(0, 1.22, 1.19); g.add(btn);           // 버튼 하나 · 불빛 없음
 });
 // 겉판 앞판 · 뒤판 — 이음선은 좌우 옆. 안쪽 가장자리 자석이 기둥 자석에 붙음(자석끼리 · N·S 엇갈림)
@@ -173,7 +155,7 @@ part('① 머리 · 팬 · PTC 히터 · 버튼', '행주로 닦기', 4.8, 2.2, 
   p.dz = dz;
 });
 
-// 물길: 윗면 뚜껑 → 위쪽 물통 → 뜨개 밸브 → 물그릇 → 린넨 아랫단 → 모세관으로 12cm
+// 물길: 윗면 뚜껑 → 붓는 관 → 물그릇 → 린넨 아랫단 → 모세관으로 22cm
 const flowDots = [];
 for (let i = 0; i < 90; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), M.flow); s.userData.t = Math.random(); s.userData.a = Math.random() * Math.PI * 2; scene.add(s); flowDots.push(s); }
 // 바람길: 옆면 구멍 → 린넨 통과 → 팬 → 굴뚝 → 날개 고리
@@ -190,8 +172,8 @@ parts.forEach(p => {
 let mode = 0, k = 0;   // 0 조립 · 1 분해 · 2 물길 · 3 바람길
 const caps = [
   '조립된 모습. 공기가 들어가는 진짜 구멍은 린넨 높이에만 있고, 위쪽은 같은 무늬의 막힌 구멍입니다. Ø25 × 60cm 타워. 머리 띠는 따뜻한 회베이지, 아래 몸통은 무광 흰색이고 옆면 1mm 안팎의 작은 구멍 · 윗띠 음각 「HUROM」 · 윗면 날개 고리 · 뒤쪽 물 붓는 뚜껑 · 버튼 하나만 보입니다. 불빛은 없습니다.',
-  '씻는 순서 4단계: ⓪ 겉판 앞 · 뒤를 당겨 뗌(자석, 물로 헹굼) → ① 머리를 들어 올림(팬 · PTC 히터 · 기판, 물에 닿지 않아 행주로 닦기 · 들면 히터도 꺼짐) → ② 가운데 심을 손잡이로 쑥 뺌(뒤쪽 고정 기둥 · 물통을 피해 빠짐 · 린넨 틀 · 굴뚝은 식기세척기, 린넨은 벗겨 세탁기) → ③ 물그릇을 빼서 식기세척기(자석 뜨개도 빼서 같이). 가운데 심과 물그릇에는 전선 · 호스 · 전극이 하나도 없습니다. 전기는 받침과 한 몸인 뒤쪽 고정 기둥 속 선과 위 끝 접점으로만 잇습니다. 겉판 자석은 받침 10cm 위부터 있고, 아랫단은 받침 홈에 겁니다.',
-  '물길: 윗면 뒤쪽 뚜껑으로 부은 물 → 머리 전기부와 벽으로 막힌 길 → 뒤쪽 고정 기둥의 위쪽 물통 2L(넘친 물은 받침으로 빠짐) → 전기 없는 뜨개 밸브가 물그릇 높이를 늘 같게 맞춤 → 얕은 물그릇 2L → 바닥 홈까지 내려온 린넨 아랫단 → 모세관으로 스스로 올라갑니다(물그릇 위로 12cm). 물 약 4L로 8시간 넘게 씁니다. 펌프가 없고, 물그릇을 빼면 잠금 핀이 밸브를 닫습니다. 물이 줄면 뜨개 속 자석이 내려가고, 물 밖의 홀 센서가 읽어 알림음을 냅니다.',
+  '씻는 순서 4단계: ⓪ 겉판 앞 · 뒤를 당겨 뗌(자석, 물로 헹굼) → ① 머리를 들어 올림(팬 · PTC 히터 · 기판, 물에 닿지 않아 행주로 닦기 · 들면 히터도 꺼짐) → ② 가운데 심을 손잡이로 쑥 뺌(뒤쪽 고정 기둥을 피해 빠짐 · 린넨 틀 · 굴뚝은 식기세척기, 린넨은 벗겨 세탁기) → ③ 물그릇을 빼서 식기세척기(자석 뜨개도 빼서 같이). 가운데 심과 물그릇에는 전선 · 호스 · 전극이 하나도 없습니다. 전기는 받침과 한 몸인 뒤쪽 고정 기둥 속 선과 위 끝 접점으로만 잇습니다. 겉판 자석은 받침 10cm 위부터 있고, 아랫단은 받침 홈에 겁니다.',
+  '물길: 윗면 뒤쪽 뚜껑으로 부은 물 → 머리 전기부와 벽으로 막힌 뒤쪽 고정 기둥 속 물 관 → 얕은 물그릇(넘친 물은 받침으로 빠짐) → 바닥 홈까지 내려온 린넨 아랫단 → 모세관으로 스스로 올라갑니다(물그릇 위로 12cm). 펌프 · 밸브가 없습니다. 물이 줄면 뜨개 속 자석이 내려가고, 물 밖의 홀 센서가 읽어 알림음을 냅니다.',
   '바람길: 린넨 높이의 옆면 작은 구멍 → 젖은 린넨을 뚫고 안으로(덮개 판이 린넨 위를 막아 새지 않음) → 가운데 굴뚝 → 머리의 팬 → 팬 바로 위 PTC 히터 고리(80W)에서 3~4°C 데움 → 윗면 날개 고리로 넓게 흩뿌림. 물은 데우지 않고 나가는 공기만 데워, 하얀 김도 찬 바람도 없는 기화식입니다.',
 ];
 function setMode(m) { mode = m; btns.forEach((b, i) => b.classList.toggle('on', i === m)); cap.textContent = caps[m]; }
@@ -218,8 +200,7 @@ function tick(now) {
   ease(M.flow, mode === 2 ? 0.9 : 0, dt);
   flowDots.forEach(s => {
     s.userData.t = (s.userData.t + dt * 0.14) % 1; const t = s.userData.t, a = s.userData.a;
-    if (t < 0.2) { const u = t / 0.2; s.position.set(Math.sin(a) * 0.15, 6.0 - u * 1.7, -0.72); }                                           // 뒤쪽 뚜껑 → 물통
-    else if (t < 0.35) { const u = (t - 0.2) / 0.15; s.position.set(0, 2.1 - u * 1.6, -0.72); }                                              // 뜨개 밸브 → 물그릇
+    if (t < 0.35) { const u = t / 0.35; s.position.set(FILL[0], 6.0 - u * 5.75, FILL[1]); }                                                 // 뒤쪽 뚜껑 → 붓는 관 → 물그릇
     else if (t < 0.5) { const u = (t - 0.35) / 0.15; const r = 0.75 + u * 0.22; s.position.set(Math.sin(a) * r, 0.3, Math.cos(a) * r); }    // 바닥 홈으로
     else { const u = (t - 0.5) / 0.5; s.position.set(Math.sin(a) * 0.98, 0.3 + u * 1.6, Math.cos(a) * 0.98); }                              // 린넨 따라 위로
   });
