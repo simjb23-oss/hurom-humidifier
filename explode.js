@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // 휴롬 린넨 가습기 · 구조 3D — 타워형 Ø25×60cm · 세 층(머리 / 가운데 심 / 아래 받침) + 자석 겉판 2장
 // 단위 1 = 10cm. 물그릇 4L(Ø23 · 깊이 12cm) → 린넨 아랫단이 그릇 바닥 홈까지 닿아 모세관으로 22cm까지 빨아올림
-// 바람: 옆면 작은 구멍 → 린넨을 뚫고 안으로 → 팬 → 바람 굴뚝 → 윗면 날개 고리. 움직이는 부품은 팬 하나
+// 바람: 옆면 작은 구멍 → 린넨을 뚫고 안으로 → 팬 → PTC 히터 고리(+3~5°C) → 윗면 날개 고리. 움직이는 부품은 팬 하나 · 물은 데우지 않음
 const canvas = document.getElementById('xv-canvas');
 const labelLayer = document.getElementById('xv-labels');
 const btns = [...document.querySelectorAll('.xv-btn')];
@@ -36,6 +36,7 @@ const M = {
   wet: new THREE.MeshStandardMaterial({ color: 0xb9ab92, roughness: 0.9, transparent: true, opacity: 0.94, side: THREE.DoubleSide }),
   uv: new THREE.MeshStandardMaterial({ color: 0x8a5cff, emissive: 0x8a5cff, emissiveIntensity: 1.4, transparent: true }),
   dark: new THREE.MeshStandardMaterial({ color: 0x2e3034, roughness: 0.6, transparent: true }),
+  ptc: new THREE.MeshStandardMaterial({ color: 0xd9822b, emissive: 0xff8a2a, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.4, transparent: true }),
   led: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0d8, emissiveIntensity: 1.2, transparent: true }),
   flow: new THREE.MeshBasicMaterial({ color: 0x2f86ea, transparent: true, opacity: 0 }),
   air: new THREE.MeshBasicMaterial({ color: 0x9fd3f7, transparent: true, opacity: 0 }),
@@ -44,8 +45,8 @@ const M = {
 // 겉판 작은 구멍 · 윗띠 음각 — 같은 흰색 위에 그림자만
 function holeTex() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
-  x.fillStyle = '#f6f5f2'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#aaa59c';
-  for (let j = 0; j < 32; j++) for (let i = 0; i < 64; i++) { x.beginPath(); x.arc(i * 16 + (j % 2 ? 8 : 0) + 4, j * 16 + 8, 3.2, 0, 7); x.fill(); }
+  x.fillStyle = '#f6f5f2'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#8f897f';
+  for (let j = 0; j < 48; j++) for (let i = 0; i < 96; i++) { x.beginPath(); x.arc(i * 10.67 + (j % 2 ? 5.3 : 0) + 3, j * 10.67 + 5, 1.7, 0, 7); x.fill(); }   // 지름 1mm 안팎 · 촘촘히 · 위아래 고르게
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 4); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function logoTex() {
@@ -120,12 +121,14 @@ part('② 가운데 심 · 린넨 · 굴뚝 · 붓는 관', '식기세척기 · 
   const tube = cyl(0.08, 0.08, 4.5, M.bowl, 24, true); tube.position.set(FILL[0], 2.3, FILL[1]); g.add(tube);
   const fun = cyl(0.2, 0.08, 0.2, M.bowl, 24, true); fun.position.set(FILL[0], 4.5, FILL[1]); g.add(fun);
 });
-// ① 머리: 윗띠(음각) · 팬 · 기판 · UV-C · 날개 고리 · 가운데 덮개 · 뒤쪽 물 붓는 뚜껑 · 버튼 — 위로 들어 올림
-part('① 머리 · 팬 · 기판 · 버튼', '행주로 닦기', 4.8, 2.2, 0, 0.7, g => {
+// ① 머리: 윗띠(음각) · 팬 · PTC 히터 고리(팬 바로 위, 60~100W) · 기판 · UV-C · 날개 고리 · 가운데 덮개 · 뒤쪽 물 붓는 뚜껑 · 버튼 — 위로 들어 올림
+part('① 머리 · 팬 · PTC 히터 · 버튼', '행주로 닦기', 4.8, 2.2, 0, 0.7, g => {
   const collar = cyl(1.25, 1.25, 1.2, M.collar, 128, true); collar.position.y = 0.6; g.add(collar);
   const floor = new THREE.Mesh(new THREE.RingGeometry(0.5, 1.25, 96), M.tw); floor.rotation.x = Math.PI / 2; floor.position.y = 0.01; g.add(floor);
   for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.015, 0.16), M.dark); b.rotation.y = i * Math.PI * 2 / 9; b.position.y = 0.45; b.translateX(0.5); g.add(b); }
   const motor = cyl(0.22, 0.22, 0.2, M.dark, 32); motor.position.y = 0.55; g.add(motor);
+  const ptc = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.07, 10, 96), M.ptc); ptc.rotation.x = Math.PI / 2; ptc.position.y = 0.82; g.add(ptc);   // PTC 히터 고리 — 나가는 공기만 데움
+  for (let i = 0; i < 24; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.3), M.ptc); const a = i / 24 * Math.PI * 2; f.position.set(Math.sin(a) * 0.78, 0.82, Math.cos(a) * 0.78); f.rotation.y = a; g.add(f); }
   const uv = cyl(0.06, 0.06, 0.03, M.uv, 24); uv.position.set(0.3, 0.0, 0.0); g.add(uv);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.44, 1.12, 96), M.grille); ring.rotation.x = -Math.PI / 2; ring.position.y = 1.19; g.add(ring);
   const rim = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.25, 96), M.tw); rim.rotation.x = -Math.PI / 2; rim.position.y = 1.2; g.add(rim);
@@ -163,10 +166,10 @@ parts.forEach(p => {
 
 let mode = 0, k = 0;   // 0 조립 · 1 분해 · 2 물길 · 3 바람길
 const caps = [
-  '조립된 모습. Ø25 × 60cm 타워. 겉은 무광 흰색 한 덩어리이고 옆면 작은 구멍 · 윗띠 음각 「HUROM」 · 윗면 날개 고리와 버튼 하나만 보입니다. 불빛은 없습니다.',
-  '씻는 순서 4단계: ⓪ 겉판 앞 · 뒤를 당겨 뗌(자석, 물로 헹굼) → ① 머리를 들어 올림(팬 · 기판, 행주로 닦기) → ② 가운데 심을 손잡이로 쑥 뺌(린넨 틀 · 굴뚝 · 붓는 관은 식기세척기, 린넨은 벗겨 세탁기) → ③ 물그릇을 빼서 식기세척기(자석 뜨개도 빼서 같이). 가운데 심과 물그릇에는 전선 · 호스 · 전극이 하나도 없습니다. 전기는 기둥 속 선과 위 끝 접점으로만 잇습니다.',
+  '조립된 모습. Ø25 × 60cm 타워. 겉은 무광 흰색 한 덩어리이고 옆면 1mm 안팎의 작은 구멍 · 윗띠 음각 「HUROM」 · 윗면 날개 고리 · 뒤쪽 물 붓는 뚜껑 · 버튼 하나만 보입니다. 불빛은 없습니다.',
+  '씻는 순서 4단계: ⓪ 겉판 앞 · 뒤를 당겨 뗌(자석, 물로 헹굼) → ① 머리를 들어 올림(팬 · PTC 히터 · 기판, 물에 닿지 않아 행주로 닦기 · 들면 히터도 꺼짐) → ② 가운데 심을 손잡이로 쑥 뺌(린넨 틀 · 굴뚝 · 붓는 관은 식기세척기, 린넨은 벗겨 세탁기) → ③ 물그릇을 빼서 식기세척기(자석 뜨개도 빼서 같이). 가운데 심과 물그릇에는 전선 · 호스 · 전극이 하나도 없습니다. 전기는 기둥 속 선과 위 끝 접점으로만 잇습니다.',
   '물길: 윗면 뒤쪽 뚜껑으로 부은 물 → 가운데 심 뒤쪽의 붓는 관 → 물그릇 → 바닥 홈까지 내려온 린넨 아랫단 → 모세관으로 22cm까지 스스로 올라갑니다. 펌프 · 밸브가 없습니다. 물이 줄면 뜨개 속 자석이 내려가고, 물 밖의 홀 센서가 읽어 알림음을 냅니다.',
-  '바람길: 옆면 작은 구멍 → 젖은 린넨을 뚫고 안으로(덮개 판이 린넨 위를 막아 새지 않음) → 가운데 굴뚝 → 머리의 팬 → 윗면 날개 고리로 넓게. 하얀 김이 없는 기화식입니다.',
+  '바람길: 옆면 작은 구멍 → 젖은 린넨을 뚫고 안으로(덮개 판이 린넨 위를 막아 새지 않음) → 가운데 굴뚝 → 머리의 팬 → 팬 바로 위 PTC 히터 고리에서 3~5°C 데움 → 윗면 날개 고리로 넓게 흩뿌림. 물은 데우지 않고 나가는 공기만 데워, 하얀 김도 찬 바람도 없는 기화식입니다.',
 ];
 function setMode(m) { mode = m; btns.forEach((b, i) => b.classList.toggle('on', i === m)); cap.textContent = caps[m]; }
 btns.forEach((b, i) => b.addEventListener('click', () => setMode(i)));
@@ -187,7 +190,7 @@ function tick(now) {
   parts.forEach(p => { p.g.position.y = p.y0 + p.dy * k; p.g.position.x = p.dx * k; p.g.position.z = p.dz * k; });
   controls.target.y = 3.0 + 1.0 * k;
   const see = mode >= 2;   // 물길 · 바람길: 겉을 비춰 안을 보임
-  ease(M.shell, see ? 0.12 : 1, dt); ease(M.collar, see ? 0.25 : 1, dt); ease(M.tw, see ? 0.25 : 1, dt); ease(M.grille, see ? 0.25 : 1, dt); ease(M.mag, see ? 0.2 : 1, dt);
+  ease(M.shell, see ? 0.12 : 1, dt); ease(M.collar, see ? 0.25 : 1, dt); ease(M.tw, see ? 0.25 : 1, dt); ease(M.grille, see ? 0.25 : 1, dt); ease(M.mag, see ? 0.2 : 1, dt); ease(M.ptc, see ? 1 : 0.95, dt);
   ease(M.linen, see ? 0.45 : 0.94, dt); M.wet.opacity = M.linen.opacity;
   ease(M.flow, mode === 2 ? 0.9 : 0, dt);
   flowDots.forEach(s => {
