@@ -51,9 +51,9 @@ function holeTex() {
 }
 function logoTex() {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 128; const x = c.getContext('2d');
-  x.fillStyle = '#f6f5f2'; x.fillRect(0, 0, 2048, 128);
+  x.fillStyle = '#cfc6b8'; x.fillRect(0, 0, 2048, 128);   // 머리 띠 = 따뜻한 회베이지
   x.font = '700 54px Pretendard, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillStyle = '#ffffff'; x.fillText('H U R O M', 1536, 66); x.fillStyle = '#c4bfb6'; x.fillText('H U R O M', 1535, 64);   // 같은 색 음각
+  x.fillStyle = '#ddd5c9'; x.fillText('H U R O M', 1536, 66); x.fillStyle = '#ada392'; x.fillText('H U R O M', 1535, 64);   // 같은 색 음각
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 M.shell = new THREE.MeshStandardMaterial({ map: holeTex(), roughness: 0.6, transparent: true, side: THREE.DoubleSide });
@@ -166,7 +166,7 @@ parts.forEach(p => {
 
 let mode = 0, k = 0;   // 0 조립 · 1 분해 · 2 물길 · 3 바람길
 const caps = [
-  '조립된 모습. Ø25 × 60cm 타워. 겉은 무광 흰색 한 덩어리이고 옆면 1mm 안팎의 작은 구멍 · 윗띠 음각 「HUROM」 · 윗면 날개 고리 · 뒤쪽 물 붓는 뚜껑 · 버튼 하나만 보입니다. 불빛은 없습니다.',
+  '조립된 모습. Ø25 × 60cm 타워. 머리 띠는 따뜻한 회베이지, 아래 몸통은 무광 흰색이고 옆면 1mm 안팎의 작은 구멍 · 윗띠 음각 「HUROM」 · 윗면 날개 고리 · 뒤쪽 물 붓는 뚜껑 · 버튼 하나만 보입니다. 불빛은 없습니다.',
   '씻는 순서 4단계: ⓪ 겉판 앞 · 뒤를 당겨 뗌(자석, 물로 헹굼) → ① 머리를 들어 올림(팬 · PTC 히터 · 기판, 물에 닿지 않아 행주로 닦기 · 들면 히터도 꺼짐) → ② 가운데 심을 손잡이로 쑥 뺌(린넨 틀 · 굴뚝 · 붓는 관은 식기세척기, 린넨은 벗겨 세탁기) → ③ 물그릇을 빼서 식기세척기(자석 뜨개도 빼서 같이). 가운데 심과 물그릇에는 전선 · 호스 · 전극이 하나도 없습니다. 전기는 기둥 속 선과 위 끝 접점으로만 잇습니다.',
   '물길: 윗면 뒤쪽 뚜껑으로 부은 물 → 가운데 심 뒤쪽의 붓는 관 → 물그릇 → 바닥 홈까지 내려온 린넨 아랫단 → 모세관으로 22cm까지 스스로 올라갑니다. 펌프 · 밸브가 없습니다. 물이 줄면 뜨개 속 자석이 내려가고, 물 밖의 홀 센서가 읽어 알림음을 냅니다.',
   '바람길: 옆면 작은 구멍 → 젖은 린넨을 뚫고 안으로(덮개 판이 린넨 위를 막아 새지 않음) → 가운데 굴뚝 → 머리의 팬 → 팬 바로 위 PTC 히터 고리에서 3~5°C 데움 → 윗면 날개 고리로 넓게 흩뿌림. 물은 데우지 않고 나가는 공기만 데워, 하얀 김도 찬 바람도 없는 기화식입니다.',
