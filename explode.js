@@ -114,6 +114,7 @@ part('③ 아래 받침 · 기둥 · 센서', '행주로 닦기', 0, 0, 0, -0.2,
     if (i % 2) MAG_Y.forEach(y => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 0.16), M.mag); m.position.set(Math.sin(a) * 1.22, y, 0); g.add(m); });
   }
   for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; const w = cyl(0.1, 0.1, 0.06, M.dark, 24); w.rotation.z = Math.PI / 2; w.position.set(Math.sin(a) * 0.95, -0.02, Math.cos(a) * 0.95); g.add(w); }   // 숨은 미니 바퀴 4개(앞 2개 잠금)
+  const latch = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 0.1), M.dark); latch.position.set(0, 0.03, 0.75); g.add(latch);   // 받침 아래 숨은 비상 걸쇠(손으로 밀어 서랍 풀기)
   const hallTop = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.06), M.grille); hallTop.position.set(-0.75, 1.85, -0.93); g.add(hallTop);   // 가득 참 홀 센서
   const hall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.06), M.grille); hall.position.set(-0.75, 0.35, -0.93); g.add(hall);   // 뜨개 홀 센서(물 밖)
   const rh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.04), M.grille); rh.position.set(0.5, 2.22, 1.0); g.add(rh);           // 습도 센서(들어오는 바깥 공기)
@@ -131,6 +132,7 @@ part('④ 물그릇 서랍 7L · 자석 뜨개', '식기세척기', 0.15, 0, 0, 
   const guide = cyl(0.13, 0.13, 1.85, M.pp, 24, true); guide.position.set(-0.75, 0.95, -0.72); g.add(guide);   // 뜨개 길(벽 홈)
   const fl = cyl(0.1, 0.1, 0.2, M.tw, 24); fl.position.set(-0.75, 1.6, -0.72); g.add(fl);
   const fm = cyl(0.05, 0.05, 0.06, M.mag, 16); fm.position.set(-0.75, 1.6, -0.72); g.add(fm);
+  const strip = new THREE.Mesh(new THREE.CylinderGeometry(1.24, 1.24, 0.06, 64, 1, true, -1.3, 2.6), M.mag); strip.position.y = 1.88; g.add(strip);   // 서랍 앞면 위쪽 테 속 철판 — 앞 겉판 아랫단 자석이 붙음
   const plug = cyl(0.06, 0.06, 0.05, M.pipe, 16); plug.rotation.x = Math.PI / 2; plug.position.set(WIRE[0] + 0.05, 0.05, WIRE[1] + 0.12); g.add(plug);   // 뒤 실리콘 마개(당기면 닫힘)
 }).dz = 2.6;
 // ②-a 린넨 틀: 주름 린넨(물그릇 위 22cm, 물에 안 잠김) + 맨 위 물받이 고리 + 덮개 판 — 뒤쪽 홈으로 붓는 관이 지나감
