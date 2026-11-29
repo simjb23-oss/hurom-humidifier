@@ -92,7 +92,7 @@ const FILL = [-0.25, -1.08];   // 뒤쪽 붓는 길 자리 x, z
 const WIRE = [0, -1.17];  // 뒤쪽 통로(뒤쪽 뼈대 기둥) x, z — 왼쪽 전선 | 벽 | 오른쪽 관
 const PUMP = [0.62, -0.72];   // 머리 펌프 · 물 꼭지 x, z(물받이 고리 위)
 
-// ③ 아래 받침: 바닥 고리 · 겉판 거는 홈 · 기둥 4개(뒤쪽 하나는 속이 전선 | 관으로 나뉨 · 위 끝 접점 · 물 이음새) · 물그릇 꼭지 · 습도 센서 · 뜨개 홀 센서
+// ③ 아래 받침: 숨은 미니 바퀴 4개 · 바닥 고리 · 겉판 거는 홈 · 기둥 4개(뒤쪽 하나는 속이 전선 | 관으로 나뉨 · 위 끝 접점 · 물 이음새) · 물그릇 꼭지 · 습도 센서 · 뜨개 홀 센서
 part('③ 아래 받침 · 기둥 · 센서', '행주로 닦기', 0, 0, 0, -0.2, g => {
   const foot = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.25, 96), M.tw); foot.rotation.x = -Math.PI / 2; foot.position.y = 0.01; g.add(foot);
   const footW = cyl(1.25, 1.25, 0.12, M.tw, 96, true); footW.position.y = 0.06; g.add(footW);
@@ -109,6 +109,7 @@ part('③ 아래 받침 · 기둥 · 센서', '행주로 닦기', 0, 0, 0, -0.2,
     post.position.set(Math.sin(a) * 1.17, 2.4, Math.cos(a) * 1.17); g.add(post);
     if (i % 2) MAG_Y.forEach(y => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 0.16), M.mag); m.position.set(Math.sin(a) * 1.22, y, 0); g.add(m); });
   }
+  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; const w = cyl(0.1, 0.1, 0.06, M.dark, 24); w.rotation.z = Math.PI / 2; w.position.set(Math.sin(a) * 0.95, -0.02, Math.cos(a) * 0.95); g.add(w); }   // 숨은 미니 바퀴 4개(앞 2개 잠금)
   const hall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.06), M.grille); hall.position.set(-0.75, 0.35, -0.93); g.add(hall);   // 뜨개 홀 센서(물 밖)
   const rh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.04), M.grille); rh.position.set(0.5, 0.25, 1.2); g.add(rh);           // 습도 센서(들어오는 바깥 공기)
 });
