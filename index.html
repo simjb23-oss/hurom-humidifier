@@ -18,8 +18,10 @@ h3{font-size:19px;margin:0 0 .4em}
 p.lead{font-size:19px;color:var(--sub);max-width:760px}
 .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#222 url(img/photo_day.jpg) center/cover}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.62))}
-.hero .wrap{position:relative;padding-bottom:72px}
-.hero p{font-size:20px;max-width:640px;opacity:.92}
+.hero .wrap{position:relative;padding-bottom:72px;margin:0;padding-left:56px;max-width:560px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 45%)}
+.hero .wrap{z-index:1}
+.hero p{font-size:18px;max-width:460px;opacity:.95}
 .hero .eyebrow{color:#f3d9b8}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
@@ -59,7 +61,7 @@ footer{padding:48px 0;color:var(--sub);font-size:14px;border-top:1px solid var(-
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">Hurom · 기화식 가습기</div>
-    <h1>대충 붓고,<br>식기세척기로 씻는 가습기</h1>
+    <h1>대충 붓고,<br>식기세척기로<br>씻는 가습기</h1>
     <p>물에 닿는 부품은 그릇과 린넨 둘뿐. 그릇은 식기세척기에, 린넨은 세탁기에. 움직이는 부품은 팬 하나, 물리 원리로 알맞은 습도를 지키는 휴롬 린넨 가습기.</p>
   </div>
 </header>
