@@ -124,7 +124,7 @@ part('② 린넨 카트리지 뼈대(굴뚝 · 물받이)', '식기세척기', L
 part('① 머리 모듈 · 흡입 띠 · 히터 · 전기 · 펌프', '행주로 닦기', HB, 2.0, 0, 0.9, g => {
   const band = cyl(R, R, BAND, M.slit, 128, true); band.position.y = BAND / 2; g.add(band);   // 흡입 띠 4cm
   const guard = cyl(R - 0.06, R - 0.06, BAND - 0.06, M.mesh, 48, true); guard.position.y = BAND / 2; g.add(guard);   // 먼지망
-  [0.13, 0.27].forEach(y => { const ptc = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.05, 10, 96), M.ptc); ptc.rotation.x = Math.PI / 2; ptc.position.y = y; g.add(ptc); });   // PTC 300W 고리
+  [0.13, 0.27].forEach(y => { const geo = new THREE.TorusGeometry(1.06, 0.05, 10, 96, Math.PI * 2 - 0.5); geo.rotateZ(-Math.PI / 2 + 0.25); const ptc = new THREE.Mesh(geo, M.ptc); ptc.rotation.x = Math.PI / 2; ptc.position.y = y; g.add(ptc); });   // PTC 300W C자 고리(뒤 트임: 관 · 선 통로)
   const div = new THREE.Mesh(new THREE.RingGeometry(0.42, R, 96), M.tw); div.rotation.x = -Math.PI / 2; div.position.y = BAND; g.add(div);   // 흡입 칸 ↔ 팬 칸 나누는 판
   const neck = cyl(0.42, 0.42, BAND, M.pp, 48, true); neck.position.y = BAND / 2; g.add(neck);   // 굴뚝 → 팬 목
   const head = cyl(R, R, TOP - HB - BAND, M.smoke, 128, true); head.position.y = (TOP - HB + BAND) / 2; g.add(head);
@@ -162,7 +162,7 @@ parts.forEach(p => {
 let mode = 0, k = 0;
 const caps = [
   '조립된 모습. Ø25 × 72cm. 아래부터 발 2cm · 물그릇 서랍 22cm(앞면 검정 홈 속 물 높이 창) · 물받이 판 2cm · 린넨 칸 32cm(겉은 막힌 웜화이트) · 머리 모듈 14cm(아래 4cm 흡입 슬릿 띠 + 스모크 세로 골 10cm). 맨 위 전체가 검정 배출 그릴입니다. 전기 부품은 모두 머리에 있고, 아래에는 물그릇 서랍만 있습니다.',
-  '청소: ④ 물그릇 서랍을 앞으로 빼서 식기세척기(물을 버리고 통째로). ① 머리를 뒤 경첩으로 젖혀 열면(열면 모두 꺼짐 · 빨아올리는 관은 경첩 축 안이라 그대로, 물 고리 위 노즐만 들림) ② 린넨 카트리지를 걸리는 것 없이 위로 뽑아 린넨은 세탁기, 굴뚝 · 물받이 깔때기는 식기세척기. 서랍 이음구는 물높이보다 위라 빼도 새지 않습니다. 전기가 없는 ③ 몸통은 떼지 않고 행주로 닦습니다.',
+  '청소: ④ 물그릇 서랍을 앞으로 빼서 식기세척기(물을 버리고 통째로). ① 머리를 뒤 경첩으로 젖혀 열면(열면 모두 꺼짐 · 히터 끈 뒤 1분 잠금 · 빨아올리는 관은 경첩 축 안이라 그대로, 물 고리 위 노즐만 들림) ② 린넨 카트리지를 걸리는 것 없이 위로 뽑아 린넨은 세탁기, 굴뚝 · 물받이 깔때기는 식기세척기. 서랍 이음구는 물높이보다 위라 빼도 새지 않습니다. 전기가 없는 ③ 몸통은 떼지 않고 행주로 닦습니다.',
   '물길(하늘색): 서랍 뒤 벽 빨대 길 → 물 위 이음구 → 몸통 뒤 통로 관 → 머리 펌프(자흡 다이어프램 · UV-C) → 린넨 맨 위 물 고리 → 린넨을 적시며 아래로 → 물받이 가운데 구멍 → 열린 서랍. 물 없음 · 서랍 빠짐은 펌프가 공기를 빨 때 전류로 알아챕니다.',
   '바람길(파랑 · 빨강): 머리 아래 흡입 띠 슬릿으로 들어온 방 공기가 바로 안쪽 PTC 히터 고리를 지나 데워지고(빨강) → 칸막이 판에 막혀 겉벽과 린넨 사이로 내려가 → 린넨을 밖에서 안으로 지나며 물을 머금고 → 굴뚝 → 머리 팬 → 윗면 그릴로 곧게 위로 나갑니다. 히터를 끄면 그대로 자연 증발 기화식입니다.',
 ];
