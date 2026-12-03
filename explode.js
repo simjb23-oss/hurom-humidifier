@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // 칸(아래→위): 받침 0~6(마른 칸: 220V 입력 · 12V 전원부 · 펌프 · UV-C · 넘어짐 스위치) · 물통 6~24(7L, 뒤로 통째로 뺌)
 //   · 막힌 판 24~26 · 흡입 띠 26~36(둘레 슬릿 + 안쪽 PTC 히터 고리 300W · 마른 칸) · 린넨 칸 36~62(겉은 막힘) · 머리 62~72(팬 · 기판 · 윗면 검정 그릴)
 // 바람: 흡입 슬릿 → 히터 → 겉벽과 린넨 사이 → 린넨을 밖에서 안으로 → 굴뚝 → 팬 → 윗면 그릴로 위로
-// 물: 물통을 뒤로 빼서 싱크대에서 채움(윗면 마개로 바로 부어도 됨) / 물통 바닥 스프링 밸브 → 받침 펌프(UV-C) → 앞 검정 홈 뒤 세로 관 → 린넨 위 물 고리 → 린넨 → 물받이 깔때기 → 돌아오는 관 → 물통
+// 물: 물통을 뒤로 빼서 싱크대에서 채움(몸통에 붓는 구멍 없음) / 물통 바닥 스프링 밸브 → 받침 펌프(UV-C) → 앞 검정 홈 뒤 세로 관 → 린넨 위 물 고리 → 린넨 → 물받이 깔때기 → 돌아오는 관 → 물통
 const canvas = document.getElementById('xv-canvas');
 const labelLayer = document.getElementById('xv-labels');
 const btns = [...document.querySelectorAll('.xv-btn')];
@@ -104,7 +104,7 @@ part('④ 물통 7L(뒤로 뺌)', '식기세척기', DECK, 0, 2.0, 1.0, g => {
   const water = cyl(1.1, 1.07, 1.45, M.water, 96); water.position.y = 0.76; g.add(water);
   const back = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 1.8, 64, 1, true, Math.PI / 2, Math.PI), M.tw); back.position.y = 0.9; g.add(back);   // 물통 뒤쪽 = 몸통 겉면
   const grip = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.12, 0.06), M.black); grip.position.set(0, 1.5, -R); g.add(grip);   // 뒤 손잡이 홈
-  const cap = cyl(0.2, 0.2, 0.06, M.black, 32); cap.position.set(-0.45, 1.81, -0.55); g.add(cap);   // 윗면 물 마개(빼지 않고 부어도 됨)
+  const cap = cyl(0.2, 0.2, 0.06, M.black, 32); cap.position.set(-0.45, 1.81, -0.55); g.add(cap);   // 윗면 큰 물 마개(빼서 수도꼭지 아래에서 채움)
   const valve = cyl(0.09, 0.09, 0.06, M.dark, 24); valve.position.set(PUMP[0], -0.02, PUMP[1]); g.add(valve);   // 바닥 스프링 밸브
   const fl = cyl(0.07, 0.07, 0.15, M.tw, 24); fl.position.set(0, 1.45, 1.0); g.add(fl);   // 뜨개
 }).dz = -2.6;
