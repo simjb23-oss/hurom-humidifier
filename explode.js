@@ -50,15 +50,15 @@ const M = {
 // 겉판 작은 구멍 · 윗띠 음각 — 같은 흰색 위에 그림자만
 function holeTex() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
-  x.fillStyle = '#f6f5f2'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#8f897f';
-  for (let j = 0; j < 48; j++) for (let i = 0; i < 96; i++) { x.beginPath(); x.arc(i * 10.67 + (j % 2 ? 5.3 : 0) + 3, j * 10.67 + 5, 1.7, 0, 7); x.fill(); }   // 지름 1mm 안팎 · 촘촘히 · 위아래 고르게
+  x.fillStyle = '#f6f4ef'; x.fillRect(0, 0, 1024, 512); x.fillStyle = '#d6d1c7';
+  for (let j = 0; j < 48; j++) for (let i = 0; i < 96; i++) { x.beginPath(); x.arc(i * 10.67 + (j % 2 ? 5.3 : 0) + 3, j * 10.67 + 5, 1.2, 0, 7); x.fill(); }   // 지름 1mm 안팎 · 촘촘히 · 위아래 고르게
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 4); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function logoTex() {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 128; const x = c.getContext('2d');
-  x.fillStyle = '#cfc6b8'; x.fillRect(0, 0, 2048, 128);   // 머리 띠 = 따뜻한 회베이지
+  x.fillStyle = '#d8ccb8'; x.fillRect(0, 0, 2048, 128);   // 머리 = 무광 샌드베이지
   x.font = '700 54px Pretendard, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillStyle = '#ddd5c9'; x.fillText('H U R O M', 1536, 66); x.fillStyle = '#ada392'; x.fillText('H U R O M', 1535, 64);   // 같은 색 음각
+  x.fillStyle = '#e2d8ca'; x.fillText('H U R O M', 1536, 66); x.fillStyle = '#b9ad9a'; x.fillText('H U R O M', 1535, 64);   // 같은 색 음각
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 M.shell = new THREE.MeshStandardMaterial({ map: holeTex(), roughness: 0.6, transparent: true, side: THREE.DoubleSide });
@@ -191,7 +191,7 @@ parts.forEach(p => {
 
 let mode = 0, k = 0;   // 0 조립 · 1 분해 · 2 물길 · 3 바람길
 const caps = [
-  '조립된 모습. Ø25 × 72cm 타워. 맨 아래 4.5cm 받침 위 23cm는 앞으로 당겨 빼는 물그릇 서랍이고, 앞면에 세로로 가는 물 높이 창 · 손잡이 홈 · 배수 마개가 있습니다. 공기가 들어가는 진짜 구멍은 그 위 린넨 높이에만 있습니다. 머리 띠는 따뜻한 회베이지, 몸통은 무광 흰색. 윗면은 바람이 나오는 날개 고리와 버튼 하나뿐입니다. 위에서 물을 붓지 않으니 팬에 물이 들어갈 길이 없습니다.',
+  '조립된 모습. Ø25 × 72cm 타워. 맨 아래 4.5cm 받침 위 23cm는 앞으로 당겨 빼는 물그릇 서랍이고, 앞면에 세로로 가는 물 높이 창 · 손잡이 홈 · 배수 마개가 있습니다. 공기가 들어가는 진짜 구멍은 그 위 린넨 높이에만 있습니다. 머리는 무광 샌드베이지, 몸통은 무광 웜화이트. 바람은 볼록 뚜껑 둘레의 가는 틈으로 나가고, 버튼은 받침 앞면에 하나뿐입니다. 위에서 물을 붓지 않으니 팬에 물이 들어갈 길이 없습니다.',
   '물 채우기: 서랍을 당겨 빼서 싱크대에서 채우거나, 반쯤 당긴 채 주전자로 붓습니다. 매주 물그릇: 앞 배수 마개로 물을 빼고 ④ 서랍째 식기세척기(빈 그릇 약 1kg · 자석 뜨개도 같이). 2주마다 린넨: ⓪ 앞 겉판을 당겨 뗌(자석, 물로 헹굼) → ① 머리를 들어 올림(전기 접점만 빠짐 · 물 이음새 없음) → ② 굴뚝 · 린넨 틀을 앞으로 기울여 빼서 식기세척기, 린넨은 벗겨 세탁기. 뒤판 · X자 기둥 · 펌프는 받침과 한 몸이라 떼지 않습니다. 떼어 씻는 부품에는 전선이 하나도 없습니다. 펌프 · 관 속은 한 달에 한 번 구연산 세척 모드로 씻습니다.',
   '물길: 서랍 물그릇 → 뒤 실리콘 마개 · 꼭지 → 받침 마른 칸의 작은 펌프(몇 분에 10초씩) · 물길 속 UV-C 관 → X자 뒤 기둥 뒤 골의 실리콘 관(전선 · 홀 센서는 맞은편 앞 골) → 꼭지 → 린넨 맨 위 물받이 고리 → 두 겹 린넨 30cm를 타고 내려가며 적시고 남은 물은 아래 서랍으로 떨어집니다. 린넨은 물에 잠기지 않고, 머리에는 물이 가지 않습니다. 가득 차면 알림음 · 윗단 4cm 여유가 받아 넘치지 않습니다.',
   '바람길: 린넨 높이의 옆면 작은 구멍 → 젖은 린넨을 뚫고 안으로(덮개 판이 린넨 위를 막아 새지 않음) → 굴뚝 → 머리의 팬 → 윗면 날개 고리로 넓게 흩뿌림. 물을 데우지 않는 자연 증발식이라 하얀 가루 · 뜨거운 김이 없고, 히터가 없어 전기를 적게 씁니다.',
