@@ -54,6 +54,11 @@ td.h,th.h{background:#fbf5ec;font-weight:600}
 ul.clean{padding-left:18px;margin:.4em 0}ul.clean li{margin:.25em 0}
 footer{padding:48px 0;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:900px){.stats,.grid3,.sci{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}#xv-canvas{height:480px}}
+.tabbar{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.tab-btn{border:1px solid var(--ink);background:#fff;border-radius:30px;padding:12px 26px;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.tab-btn.on{background:var(--ink);color:#fff}
+.tabpane[hidden]{display:none}
+#plans table td:first-child{font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -62,9 +67,32 @@ footer{padding:48px 0;color:var(--sub);font-size:14px;border-top:1px solid var(-
   <div class="wrap">
     <div class="eyebrow">HUROM ONYU · 찬 바람 없는 기화식 가습기</div>
     <h1>휴롬 온유<br><span style="font-size:.55em;font-weight:600">필터 없이, 찬 바람 없이,<br>통째로 빨아 쓰는 가습기</span></h1>
-    <p>들어오는 공기를 데워 젖은 린넨에서 더 많이 증발시킵니다. 찬 바람 없이 더 많이 가습합니다. 물그릇 서랍과 린넨 카트리지는 식기세척기에, 린넨은 세탁기에 넣어 씻습니다. 물그릇은 앞으로 당겨 주전자로 채우는 휴롬 온유입니다.</p>
+    <p>필터 없이 기화식으로 가습하고, 물 닿는 부품은 통째로 씻습니다. 린넨으로 가습량을 키우는 A안과, 도는 원판에 따뜻한 바람을 더한 B안을 나란히 봅니다.</p>
   </div>
 </header>
+<section id="plans" style="padding:56px 0 40px">
+  <div class="wrap">
+    <div class="eyebrow">두 가지 안</div>
+    <h2>A안 린넨 · B안 원판</h2>
+    <p class="lead">두 안 모두 기화식이고, 물그릇 서랍과 「전기는 머리, 아래는 물통」 원칙은 같습니다. 다른 점은 물을 펴는 판과 히터 자리입니다.</p>
+    <table>
+      <thead><tr><th></th><th>A안 · 린넨</th><th>B안 · 원판</th></tr></thead>
+      <tbody>
+        <tr><td>가습 방식</td><td>펌프로 린넨 32cm를 적셔 증발 · 히터가 린넨 앞</td><td class="h">심지 없이 도는 원판 10장에 물막 · 히터가 원판 뒤</td></tr>
+        <tr><td>바람 온도</td><td>실내보다 2~3°C 높음(찬 바람만 없앰) · 최대 500mL/h</td><td class="h">실내보다 약 7~8°C 높은 따뜻한 바람 · 목표 350mL/h</td></tr>
+        <tr><td>씻기</td><td>서랍 · 카트리지 뼈대는 식기세척기, 린넨은 세탁기</td><td class="h">서랍 · 원판 묶음 모두 식기세척기(세탁기 없음)</td></tr>
+        <tr><td>부품 수</td><td>팬 모터 · 펌프 · 히터 · 린넨(빨아 씀)</td><td class="h">모터 하나(팬 + 원판) · 감속 기어 · 펌프 · 히터 · 거름망</td></tr>
+        <tr><td>키</td><td>Ø25 × 72cm</td><td class="h">Ø25 × 64cm</td></tr>
+      </tbody>
+    </table>
+    <div class="tabbar" role="tablist">
+      <button class="tab-btn on" data-tab="A" role="tab">A안 · 린넨</button>
+      <button class="tab-btn" data-tab="B" role="tab">B안 · 원판 + 따뜻한 바람</button>
+    </div>
+  </div>
+</section>
+<div id="tabA" class="tabpane">
+
 
 <section>
   <div class="wrap">
@@ -355,9 +383,173 @@ footer{padding:48px 0;color:var(--sub);font-size:14px;border-top:1px solid var(-
   </div>
 </section>
 
+</div>
+<div id="tabB" class="tabpane" hidden>
+<section>
+  <div class="wrap grid2">
+    <div>
+      <div class="eyebrow">B안 · 원판</div>
+      <h2>심지 없는 기화식에<br>따뜻한 바람을 더한다</h2>
+      <p class="lead">젖은 원판 10장이 천천히 돌며 물막을 만들고, 그 사이를 지나 물기를 머금은 바람을 머리의 히터가 데워서 내보냅니다. 물을 뿌리지 않는 기화식이라 하얀 가루와 과가습이 없고, 나오는 바람은 실내보다 약 7~8°C 따뜻합니다.</p>
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div class="stat"><b>약 +7~8°C</b><span>나오는 바람 · 실내 20°C면 27~28°C</span></div>
+        <div class="stat"><b>350mL/h</b><span>가습량 목표 · 6L로 약 17시간</span></div>
+        <div class="stat"><b>모터 1개</b><span>팬과 원판을 같이 돌림 · 감속 기어 1:300~500</span></div>
+        <div class="stat"><b>Ø25 × 64cm</b><span>A안보다 8cm 낮음</span></div>
+      </div>
+    </div>
+    <img class="ph" src="img/tower_disc.jpg" alt="B안 정면: 윗면 검정 그릴 · 스모크 세로 골 머리 16cm · 원판이 비치는 세로 슬릿 원판 칸 · HUROM · 물 높이 창이 있는 물그릇 서랍 · 발">
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">B안 구조</div>
+    <h2>위는 머리 하나, 아래 48cm는 물과 원판뿐</h2>
+    <p class="lead">버튼을 눌러 분해 · 물길 · 바람길을 보세요. 마우스로 돌려 볼 수 있습니다.</p>
+    <div class="xv">
+      <canvas id="xvb-canvas" style="width:100%;height:620px;display:block;cursor:grab"></canvas>
+      <div id="xvb-labels" style="position:absolute;inset:0;pointer-events:none"></div>
+      <div class="xv-bar">
+        <button class="xv-btn xvb-btn">조립</button><button class="xv-btn xvb-btn">분해 · 세척</button><button class="xv-btn xvb-btn">물길</button><button class="xv-btn xvb-btn">바람길</button>
+        <div class="legend"><span><i class="w1">식기세척기</i></span><span><i class="w0">행주로 닦기</i></span></div>
+      </div>
+      <p id="xvb-cap" style="padding:0 18px 18px;color:var(--sub);font-size:15px;margin:0"></p>
+    </div>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><span class="num">1</span><h3>머리 48~64cm · 전기는 모두 여기</h3><p>아래부터 물방울 거름망 → PTC 300W 히터 → 막힌 감속 기어함 → 모터 하나(위 축에 팬, 아래 축으로 원판) → 윗면 그릴. 옆 막힌 칸에 기판 · 220V 전원부 · Wi-Fi · 펌프 · 넘어짐 스위치가 있습니다.</p></div>
+      <div class="card"><span class="num">2</span><h3>원판 칸 26~48cm · 원판 10장</h3><p>세로 축에 얕은 고깔 원판을 쌓습니다. 바깥으로 흐르는 판과 안으로 흐르는 판이 번갈아 있어, 맨 위 물 접시에서 떨어진 물이 지그재그로 원판 면 전체를 적십니다. 원판 겉에 결을 넣어 물막을 고르게 합니다. 맨 위는 막힌 판이라 바람은 원판 사이로만 지납니다.</p></div>
+      <div class="card"><span class="num">3</span><h3>막힌 판 · 물그릇 서랍 · 발</h3><p>A안과 같은 6L 서랍입니다. 원판에서 남은 물은 막힌 판 가운데 구멍으로 서랍에 떨어집니다. 몸통 겉벽은 세로 슬릿(폭 3mm)이고, 아래 48cm에는 부품도 전선도 없습니다.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">B안 단면</div>
+    <h2>먼저 물기를 머금고, 그다음 데운다</h2>
+    <p class="lead">파랑은 바람, 빨강은 데워진 바람, 하늘색은 물입니다. 바람은 원판 칸 슬릿 → 원판 사이를 밖에서 안으로 → 가운데 기둥 → 거름망 → 히터 → 팬 → 윗면 그릴로 나갑니다. 히터를 원판 앞에 두면 열이 증발에 다 쓰여 따뜻한 바람이 나오지 않습니다. 그래서 B안은 히터를 원판 뒤에 둡니다.</p>
+    <div class="card" style="padding:12px">
+<svg viewBox="0 0 900 740" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:Pretendard,sans-serif;font-size:13px">
+<defs><marker id="bA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f6fe0"/></marker><marker id="bH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8562a"/></marker><marker id="bW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4fb3ea"/></marker></defs>
+<!-- 칸: 머리 48~64 · 원판 칸 26~48 · 막힌 판 24~26 · 서랍 2~24 · 발 0~2 -->
+<rect x="200" y="50" width="250" height="160" fill="#3b3d41" opacity=".14"/>
+<rect x="200" y="210" width="250" height="220" fill="#f3f6f9"/>
+<rect x="200" y="430" width="250" height="20" fill="#d9d4ca"/>
+<rect x="200" y="450" width="250" height="220" fill="#eef6ff"/>
+<rect x="200" y="50" width="250" height="620" fill="none" stroke="#9c958a" stroke-width="2"/>
+<rect x="210" y="670" width="22" height="20" rx="3" fill="#1f2023"/><rect x="418" y="670" width="22" height="20" rx="3" fill="#1f2023"/>
+<rect x="200" y="44" width="250" height="8" fill="#1f2023"/>
+<path d="M216,48 h10 M238,48 h10 M260,48 h10 M282,48 h10 M304,48 h10 M336,48 h10 M358,48 h10 M380,48 h10 M402,48 h10 M424,48 h10" stroke="#777" stroke-width="2"/>
+<path d="M200,215.0 V425.0 M450,215.0 V425.0" stroke="#4a4740" stroke-width="5" stroke-dasharray="5 3"/>
+<rect x="322" y="210" width="6" height="220" fill="#c9c2b6"/>
+<path d="M289,415.0 L222,405.0 M361,415.0 L428,405.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,383.0 L222,393.0 M361,383.0 L428,393.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,371.0 L222,361.0 M361,371.0 L428,361.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,339.0 L222,349.0 M361,339.0 L428,349.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,327.0 L222,317.0 M361,327.0 L428,317.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,295.0 L222,305.0 M361,295.0 L428,305.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,283.0 L222,273.0 M361,283.0 L428,273.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,250.99999999999994 L222,260.99999999999994 M361,250.99999999999994 L428,260.99999999999994" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,239.0 L222,229.0 M361,239.0 L428,229.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M289,207.0 L222,217.0 M361,207.0 L428,217.0" stroke="#7d8a96" stroke-width="3" stroke-linecap="round"/>
+<path d="M210,217.0 H289 M361,217.0 H440" stroke="#7d8a96" stroke-width="3"/>
+<rect x="374" y="220.0" width="16" height="7" rx="3" fill="#4fb3ea"/>
+<rect x="314" y="204" width="22" height="10" rx="2" fill="#2e3034"/>
+<rect x="318" y="430" width="14" height="20" fill="#e7eef5" stroke="#9aa9b8"/>
+<rect x="206" y="456" width="238" height="208" fill="none" stroke="#9aa9b8" stroke-width="1.5"/>
+<rect x="207" y="500" width="236" height="163" fill="#9fcdf2" opacity=".6"/>
+<rect x="432" y="460" width="9" height="200" fill="#e7eef5" stroke="#9aa9b8"/>
+<rect x="196" y="470" width="8" height="170" fill="#1f2023"/><rect x="198" y="480" width="4" height="150" fill="#9fcdf2"/>
+<path d="M270,200 H380" stroke="#9a968e" stroke-width="3" stroke-dasharray="3 3"/>
+<rect x="270" y="210" width="110" height="1" fill="none"/>
+<path d="M270,210 V160 M380,210 V160" stroke="#9aa9b8" stroke-width="2"/>
+<rect x="282" y="181.0" width="34" height="6" rx="3" fill="#e8822b"/><rect x="334" y="181.0" width="34" height="6" rx="3" fill="#e8822b"/>
+<rect x="282" y="171.0" width="34" height="6" rx="3" fill="#e8822b"/><rect x="334" y="171.0" width="34" height="6" rx="3" fill="#e8822b"/>
+<rect x="282" y="161.0" width="34" height="6" rx="3" fill="#e8822b"/><rect x="334" y="161.0" width="34" height="6" rx="3" fill="#e8822b"/>
+<rect x="309" y="140" width="32" height="20" rx="3" fill="#5a5d63"/>
+<rect x="305" y="116.0" width="40" height="24" rx="4" fill="#2e3034"/>
+<ellipse cx="325" cy="104.0" rx="58" ry="8" fill="#2e3034"/>
+<rect x="206" y="65.0" width="54" height="80" rx="4" fill="#fff" stroke="#f2b632" stroke-width="1.5"/><rect x="212" y="75.0" width="42" height="16" rx="2" fill="#2e3034"/><rect x="212" y="104.0" width="42" height="8" fill="#3d78c8"/>
+<rect x="390" y="65.0" width="54" height="80" rx="4" fill="#fff" stroke="#f2b632" stroke-width="1.5"/><rect x="402" y="80" width="30" height="22" rx="3" fill="#3d78c8"/>
+<path d="M140,390 L300,390" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M510,390 L350,390" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M140,340 L300,340" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M510,340 L350,340" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M140,290 L300,290" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M510,290 L350,290" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M140,240 L300,240" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M510,240 L350,240" stroke="#2f6fe0" stroke-width="2.6" marker-end="url(#bA)"/>
+<path d="M312,400 V195.0 M338,400 V195.0" stroke="#2f6fe0" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#bA)"/>
+<path d="M296,190 V10 M354,190 V10" stroke="#e8562a" stroke-width="3.2" marker-end="url(#bH)"/>
+<path d="M436,660 V455.0 L446,440 V110 L432,95.0" fill="none" stroke="#4fb3ea" stroke-width="2.2" marker-end="url(#bW)"/>
+<path d="M402,110 L382,170 V221.0" fill="none" stroke="#4fb3ea" stroke-width="2.2" marker-end="url(#bW)"/>
+<path d="M382,227.0 L365,210.0 L420,215.0 L420,232.0 L365,237.0 L365,253.99999999999994 L420,258.99999999999994 L420,276.0 L365,281.0 L365,298.0 L420,303.0 L420,320.0 L365,325.0 L365,342.0 L420,347.0 L420,364.0 L365,369.0 L365,386.0 L420,391.0 L420,408.0 L365,413.0 L332,430" fill="none" stroke="#4fb3ea" stroke-width="1.8" stroke-dasharray="4 3"/>
+<path d="M325,430 V510" stroke="#4fb3ea" stroke-width="2" marker-end="url(#bW)"/>
+<path d="M450,90 L480,90 L480,690" fill="none" stroke="#f2b632" stroke-width="2" stroke-dasharray="5 3"/>
+<g fill="#555">
+<line x1="560" y1="50" x2="560" y2="690" stroke="#888"/>
+<path d="M555,50 h10 M555,210 h10 M555,430 h10 M555,450 h10 M555,670 h10 M555,690 h10" stroke="#888"/>
+<text x="572" y="80">① 머리 16cm · 전기는 모두 여기</text>
+<text x="572" y="98" font-size="12">팬 모터 하나(위 팬 · 아래 축 → 감속 기어 1:300~500)</text>
+<text x="572" y="114" font-size="12">기판 · 220V 전원부 · Wi-Fi · 펌프 · 넘어짐 스위치</text>
+<text x="572" y="175.0" fill="#c8502a">PTC 300W · 원판 뒤(바람을 데움)</text>
+<text x="572" y="204" fill="#6b6760" font-size="12">물방울 거름망(히터 앞)</text>
+<text x="572" y="310">② 원판 칸 22cm · 원판 10장</text>
+<text x="572" y="328" font-size="12">바깥으로 흐르는 판 · 안으로 흐르는 판 번갈아</text>
+<text x="572" y="344" font-size="12">겉벽 = 흡입 슬릿 · 부품 · 전선 없음</text>
+<text x="572" y="444">막힌 판 2cm · 가운데 구멍만</text>
+<text x="572" y="550">③ 물그릇 서랍 6L · 22cm · 앞으로 뺌</text>
+<text x="572" y="568" font-size="12">A안과 같은 서랍 · 이음구는 물 위</text>
+<text x="572" y="684">발 2cm</text>
+<text x="572" y="726">전체 Ø25 × 64cm · 왼쪽 = 앞 · 오른쪽 = 뒤</text>
+</g></svg>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap grid2" style="align-items:start">
+    <div>
+      <div class="eyebrow">B안 · 모터 하나</div>
+      <h2>팬 모터 하나로 원판까지 돌린다</h2>
+      <ul class="clean">
+        <li><b>축:</b> 팬 모터 축을 아래로 길게 빼서 막힌 감속 기어함(약 1:300~500)을 거쳐 원판 묶음 위 육각 이음에 꽂습니다. 팬이 1,000rpm 넘게 돌 때 원판은 몇 rpm으로 천천히 돕니다.</li>
+        <li><b>약하게 돌릴 때:</b> 팬이 느려지면 원판도 느려집니다. 가습량은 펌프를 켜 두는 시간으로 맞춥니다.</li>
+        <li><b>말리기:</b> 끌 때 히터와 팬을 30분 더 돌리면 원판도 같이 돌아 고르게 마릅니다.</li>
+        <li><b>씻기:</b> 머리를 젖히면 축이 육각 이음에서 빠지고, 원판 묶음을 들어 통째로 식기세척기에 넣습니다.</li>
+        <li><b>안전:</b> 물방울 거름망이 히터 앞에서 물방울을 거릅니다. 넘어짐 · 물 없음 · 서랍 빠짐(펌프 전류) · 팬 멈춤 때 히터를 끄고, 머리를 열면 모두 꺼집니다.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow">B안 숙제</div>
+      <h2>시제품으로 확인할 것</h2>
+      <ul class="clean">
+        <li>원판 10장에 물막이 고르게 생기는지 · 가습량이 350mL/h에 닿는지</li>
+        <li>나오는 바람이 실내보다 7~8°C 높은지(300W · 바람 약 100m³/h로 잡은 추정)</li>
+        <li>감속 기어 소리가 수면 모드 30dB 안에 드는지 · 기어함에 물기가 들지 않는지</li>
+        <li>히터에 물방울이 맺히지 않는지(거름망 효과)</li>
+        <li>머리가 무거워도 물그릇이 빈 채로 10° 기울여 넘어지지 않는지</li>
+        <li>원판 묶음(Ø24 · 높이 22cm)이 식기세척기에 들어가는지 · 70°C 세척에 휘지 않는지</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
 <footer><div class="wrap">Hurom · 신제품개발팀 기획 · 2026.12</div></footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="explode.js"></script>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.tab-btn')), loaded=false;
+  function show(t){
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+    document.getElementById('tabA').hidden=t!=='A'; document.getElementById('tabB').hidden=t!=='B';
+    if(t==='B'&&!loaded){loaded=true;var s=document.createElement('script');s.type='module';s.src='explodeB.js';document.body.appendChild(s);}
+    if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'});})});
+  show(location.hash==='#B'?'B':'A');
+})();
+</script>
 </body>
 </html>
